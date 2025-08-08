@@ -1,0 +1,28 @@
+- model: 超管后台-Affiliate
+  title: 编辑 Partner 信息（Public）
+  skip: True
+  request:
+    method: PATCH
+    url: ${env(Mid_Admin_Service)}/v1/affiliate/partner/public
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      partner_id:
+      type:
+      app_ids:
+      memo:
+      commission_settings:
+        518111167165038592:
+          commission_rate:
+          cycle_month:
+          trial_day:
+          first_discount:
+          install_fee:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

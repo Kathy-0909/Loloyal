@@ -1,0 +1,29 @@
+- model: Loloyal-用户资料服务
+  title: 获取弹窗用户资料
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  validate:
+    equal:
+      - [True, 'json', '$.status', 0]
+    length:
+      - [4, "json", "$.templates"]
+
+# 反向用例
+- model: Loloyal-用户资料服务
+  title: 获取弹窗用户资料-token为空
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization:
+  extract:
+  validate:
+    equal:
+      - [ Token is empty, 'json', '$.message', 0 ]
+      - [ 401,status_code,'','' ]
+

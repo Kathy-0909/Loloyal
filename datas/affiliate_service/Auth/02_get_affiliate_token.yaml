@@ -1,0 +1,16 @@
+- model: Affiliate-登录模块
+  title: 通过登录获取Token
+  skip: True
+  request:
+    method: POST
+    url: ${env(Affiliate_Service)}/v1/auth/login
+    json:
+      email: ${env(mid_admin_test_user)}
+      code: ${read_extract(old_mid_email_code)}
+  extract:
+    old_mid_admin_token: [ json, "$.data.access_token", 0 ]
+  validate:
+    equal:
+      - [ 0,json,'$.code',0 ]
+      - [ 'Success',json,'$.msg',0 ]
+      - [ 0,json,'$.reasonCode',0 ]

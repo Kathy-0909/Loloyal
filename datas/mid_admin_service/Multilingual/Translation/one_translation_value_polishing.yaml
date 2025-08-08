@@ -1,0 +1,19 @@
+- model: 超管后台-多语言
+  title: 单个value 润色
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/i18n/translation/key/polishing
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      target_lang_code:
+      target_text:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

@@ -1,0 +1,468 @@
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: zh-TW
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ 推薦,"json",'$.referrals[0].customer.reward.title',0 ]
+      - [ 推薦,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-默认语言测试(未设置语言)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: he
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Referrals,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(英语-en)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: en
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Referrals,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(法语-fr)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: fr
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Parrainage,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(韩语-ko)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: ko
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ 추천하다,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(德语-de)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: de
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Empfehlungen,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(意大利语-it)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: it
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Riferimenti,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(葡萄牙语-pt)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: pt
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ recomendar,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(日语-ja)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: ja
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ 紹介,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(芬兰语-fi)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: fi
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ suositella,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(丹麦语-da)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: da
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ anbefale,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(俄语-ru)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: ru
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ рекомендовать,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(希腊语-el)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: el
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ συνιστώ,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(波兰语-pl)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: pl
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Rekomendacje,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(印地语-hi)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: hi
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ रेफरल,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(阿拉伯语-ar)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: ar
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ قسيمة خصم,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(匈牙利语-hu)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: hu
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Verwijzingen,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(荷兰语-nl)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: nl
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Verwijzingen,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(瑞典语-sv)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: sv
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Rekommendationer,"json",'$.referrals[0].friend.reward.title',0 ]
+
+
+
+- model: Loloyal-推荐活动服务
+  title: 获取用户推荐活动记录-多语言测试(土耳其语-tr)
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/referrals
+    params:
+      customer_id: 9227670749465
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: tr
+  extract:
+  validate:
+    equal:
+      - [ 200, status_code, '', '' ]
+    contains:
+      - [ Tavsiyeler,"json",'$.referrals[0].friend.reward.title',0 ]

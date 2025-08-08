@@ -1,0 +1,21 @@
+- model: 超管后台-Affiliate
+  title: 获取 PartnerManager 接口
+  skip: True
+  request:
+    method: PATCH
+    url: ${env(Mid_Admin_Service)}/v1/affiliate/partner-manager
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      manager_id:
+      partner_id:
+      display_name:
+      app_ids:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

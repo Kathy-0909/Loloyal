@@ -1,0 +1,19 @@
+- model: 超管后台-Affiliate
+  title: 新增内部Partner账号（普通 Internal 账号）
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/affiliate/partner/internal
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      full_name:
+      email:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

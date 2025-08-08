@@ -1,0 +1,13 @@
+- model: Loloyal-积分程序服务
+  title: 积分程序初始化
+  skip: 
+  request:
+    method: POST
+    url: ${env(Loloyal_Service_Original_Test)}/api/v1/pointsProgramInit
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+  validate:
+    type:
+      - [ 200, json, "$.code", 0 ]
+      - [ "Success", json, "$.message", 0 ]

@@ -1,0 +1,26 @@
+- model: 中台-邮件服务
+  title: Directmail Webhook
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/directmail-webhook
+    headers:
+      X-Mg-Access-Token: ${read_token(mid_token)}
+    json:
+      mid_app_id:
+      email:
+      mid_email_id:
+      event:
+      ip:
+      sg_content_type:
+      sg_event_id:
+      sg_machine_open:
+      sg_message_id:
+      timestamp:
+      useragent:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

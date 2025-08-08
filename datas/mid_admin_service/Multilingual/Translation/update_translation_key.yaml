@@ -1,0 +1,25 @@
+- model: 超管后台-多语言
+  title: 修改Translation Key
+  skip: True
+  request:
+    method: PUT
+    url: ${env(Mid_Admin_Service)}/v1/i18n/translation/key
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      id:
+      project_id:
+      source_lang_code:
+      source_text:
+      lang_texts:
+        trans_id:
+        lang_code:
+        target_text:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

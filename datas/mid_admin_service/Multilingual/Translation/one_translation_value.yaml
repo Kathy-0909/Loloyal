@@ -1,0 +1,20 @@
+- model: 超管后台-多语言
+  title: 单个value 翻译
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/i18n/translation/key/translate
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      source_text:
+      source_lang_code:
+      target_lang_code:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

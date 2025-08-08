@@ -1,0 +1,18 @@
+- model: 超管后台-角色管理
+  title: 查询角色树列表接口
+  skip: True
+  request:
+    method: GET
+    url: ${env(Mid_Admin_Service)}/v1/role/tree
+    headers:
+      Authorization: ${read_token(old_mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    params:
+      department_name: 
+  extract:
+  validate:
+    equal:
+      - [ 0,json,'$.code',0 ]
+      - [ 'Success',json,'$.msg',0 ]
+      - [ 0,json,'$.reasonCode',0 ]

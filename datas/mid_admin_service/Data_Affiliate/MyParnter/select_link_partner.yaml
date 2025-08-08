@@ -1,0 +1,18 @@
+- model: 超管后台-Affiliate
+  title: 查询需要被关联的 Partner 信息
+  skip: True
+  request:
+    method: GET
+    url: ${env(Mid_Admin_Service)}/v1/affiliate/link-partner
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    params:
+      account_id:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

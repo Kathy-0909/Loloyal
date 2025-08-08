@@ -1,0 +1,17 @@
+- model: Affiliate-Payouts模块
+  title: 获取 paypal 账号接口
+  skip: True
+  request:
+    method: GET
+    url: ${env(Affiliate_Service)}/v1/payouts/paypal-account
+    headers:
+      Content-Type: application/json
+      Authorization:
+    params:
+      id:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

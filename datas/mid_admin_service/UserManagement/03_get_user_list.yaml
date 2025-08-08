@@ -1,0 +1,19 @@
+- model: 超管后台-用户管理
+  title: 获取用户列表
+  skip:
+  request:
+    method: GET
+    url: ${env(Mid_Admin_Service)}/v1/user/list
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+    params:
+      current: 1
+      pageSize: 20
+      page: 1
+      limit: 20
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

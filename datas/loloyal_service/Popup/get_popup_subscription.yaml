@@ -1,0 +1,92 @@
+- model: Loloyal-订阅服务
+  title: 获取订阅信息
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/subscription
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+      - [5, "json", "$.type", 0]
+
+- model: Loloyal-订阅服务
+  title: 获取订阅信息-无token
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/subscription
+    headers:
+      Authorization:
+  extract:
+  validate:
+    equal:
+      - [ Token is empty, 'json', '$.message', 0 ]
+      - [ 401,status_code,'','' ]
+
+- model: Loloyal-订阅服务
+  title: 获取注册弹窗信息
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/member
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+  validate:
+    db_assert:
+      - [ ssh,Loloyal_Database,'83',"SELECT
+    SUM(view_count) AS total_views
+FROM
+    boom_popups_analytics_log
+WHERE
+    shop_id = 73620160535
+    AND popups_type = 1
+    AND day BETWEEN '2025-02-22' AND '2025-03-23';"]
+
+
+
+- model: Loloyal-订阅服务
+  title: 获取积分弹窗信息
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/points
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+      - [2, "json", "$.type", 0]
+
+
+- model: Loloyal-订阅服务
+  title: 获取reward弹窗信息
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/reward
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+      - [3, "json", "$.type", 0]
+
+
+- model: Loloyal-订阅服务
+  title: 获取订阅信息
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/subscription
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+  validate:
+    db_asser:
+      - [ 200,status_code,'','' ]

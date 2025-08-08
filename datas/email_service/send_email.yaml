@@ -1,0 +1,29 @@
+- model: 中台-邮件服务
+  title: 发送邮件
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/send
+    headers:
+      X-Mg-Access-Token: ${read_token(mid_token)}
+    json:
+      subject:
+      body:
+        value:
+      to:
+        name:
+        address:
+      from:
+        name:
+        address:
+        myshopify_domain:
+        reply_to_email_address:
+      domain_type:
+      priority:
+      platform:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

@@ -1,0 +1,18 @@
+- model: 超管后台-角色管理
+  title: 删除角色接口
+  skip: True
+  request:
+    method: DELETE
+    url: ${env(Mid_Admin_Service)}/v1/role
+    headers:
+      Authorization: ${read_token(old_mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    data:
+      id: 
+  extract:
+  validate:
+    equal:
+      - [ 0,json,'$.code',0 ]
+      - [ 'Success',json,'$.msg',0 ]
+      - [ 0,json,'$.reasonCode',0 ]

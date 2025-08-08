@@ -1,0 +1,19 @@
+- model: 中台-邮件服务
+  title: 添加黑名单
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/add-to-blacklist
+    headers:
+      X-Mg-Access-Token: ${read_token(mid_token)}
+    json:
+      type:
+      value:
+      reason:
+      expiration_at:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

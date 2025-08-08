@@ -1,0 +1,23 @@
+- model: 超管后台-Affiliate
+  title: 获取月度支付列表
+  skip: True
+  request:
+    method: GET
+    url: ${env(Mid_Admin_Service)}/v1/affiliate/payment/list
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    params:
+      type:
+      date:
+      department_name:
+      app_id:
+      page: 1
+      limit: 10
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

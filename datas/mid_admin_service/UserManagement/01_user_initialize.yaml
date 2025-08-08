@@ -1,0 +1,16 @@
+- model: 超管后台-用户管理
+  title: 后台用户初始化
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/user/initialize
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

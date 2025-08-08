@@ -1,0 +1,16 @@
+- model: 超管后台-菜单管理
+  title: 获取菜单树状列表
+  skip: True
+  request:
+    method: GET
+    url: ${env(Mid_Admin_Service)}/v1/permissions/menu-tree
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

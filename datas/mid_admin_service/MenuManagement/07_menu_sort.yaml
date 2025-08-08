@@ -1,0 +1,22 @@
+- model: 超管后台-菜单管理
+  title: 拖拽排序
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/permissions/menu-sort
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      menus:
+        id: 
+        children:
+          id:
+          children:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

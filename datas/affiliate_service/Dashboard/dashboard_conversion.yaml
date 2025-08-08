@@ -1,0 +1,19 @@
+- model: Affiliate-Dashboard模块
+  title: 数据统计图表
+  skip: True
+  request:
+    method: GET
+    url: ${env(Affiliate_Service)}/v1/dashboard/conversion-chart
+    headers:
+      Content-Type: application/json
+      Authorization:
+    params:
+      app_id:
+      start_date:
+      end_date:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

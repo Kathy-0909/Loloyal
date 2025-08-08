@@ -1,0 +1,16 @@
+- model: Affiliate-Partner模块
+  title: 获取 Partner 用户信息接口
+  skip: True
+  request:
+    method: POST
+    url: ${env(Affiliate_Service)}/v1/partner
+    headers:
+      Content-Type: application/json
+      Authorization: ${read_token(old_mid_admin_token)}
+  extract:
+    old_mid_email_code: [ json, "$.data.code", 0 ]
+  validate:
+    contains:
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]
+    equal: [ 0, json, "$.code", 0 ]

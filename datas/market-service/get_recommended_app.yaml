@@ -1,0 +1,15 @@
+- model: Market
+  title: 获取推荐APP
+  skip: True
+  request:
+    method: POST
+    url: ${env(Market_Service)}/aio/v1/recommended_app
+    headers:
+      X-Mg-Shopify-Domain:
+      X-Mg-App:
+  extract:
+  validate:
+    equal:
+      - [0, json, "$.code", 0]
+      - [0, json, "$.reasonCode", 0]
+      - ["Success", json, "$.msg", 0]

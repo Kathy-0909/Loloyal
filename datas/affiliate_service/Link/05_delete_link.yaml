@@ -1,0 +1,17 @@
+- model: Affiliate-Dashboard模块
+  title: 删除推荐链接
+  skip: True
+  request:
+    method: DELETE
+    url: ${env(Affiliate_Service)}/v1/link
+    headers:
+      Content-Type: application/json
+      Authorization:
+    json:
+      code:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

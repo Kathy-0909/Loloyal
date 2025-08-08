@@ -1,0 +1,25 @@
+- model: 超管后台-菜单管理
+  title: 修改菜单
+  skip: True
+  request:
+    method: PUT
+    url: ${env(Mid_Admin_Service)}/v1/permissions/menu
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      id: "" # 菜单id
+      type:
+      display_name:
+      parent_id:
+      url:
+      method:
+      icon:
+      desc: "这是测试使用的描述文案"
+  extract:
+  validate:
+    equal:
+      - [0, json, "$.code", 0]
+      - ["Success", json, "$.reason", 0]
+      - ["Success", json, "$.msg", 0]

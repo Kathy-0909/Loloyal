@@ -1,0 +1,19 @@
+- model: 超管后台-Affiliate
+  title: 编辑 Partner 信息（Internal）
+  skip: True
+  request:
+    method: PATCH
+    url: ${env(Mid_Admin_Service)}/v1/affiliate/partner/internal
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      partner_id:
+      memo:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

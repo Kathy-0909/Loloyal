@@ -1,0 +1,132 @@
+- model: Loloyal-
+  title: 获取订阅弹窗id
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+    popup_sub_id: [ json,'$.templates[3].id', 0 ]
+  validate:
+
+
+- model: Loloyal-弹窗模板服务
+  title: TEST_01-更新弹窗模板状态 -false
+  skip: false
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup/template/${read_extract(popup_sub_id)}
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+      Content-Type: application/json
+      Accept: application/json, text/plain, */*
+    json:
+      status: false
+  extract:
+  validate:
+    equal:
+      - [ 204,status_code,'','' ]
+
+
+- model: Loloyal-用户资料服务
+  title: 再次调用查询接口，查看上个接口设置是否生效
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+    popup_sub_id: [ json,'$.templates[3].id', 0 ]
+  validate:
+    equal:
+      - [false, 'json', '$.templates[3].status', 0]
+
+
+
+- model: Loloyal-弹窗模板服务
+  title: TEST_02-更新弹窗模板状态-无token(安全测试)
+  skip: false
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup/template/${read_extract(popup_sub_id)}
+    headers:
+      Authorization:
+      Content-Type: application/json
+      Accept: application/json, text/plain, */*
+    json:
+      status: true
+  extract:
+  validate:
+    equal:
+      - [ 401,status_code,'','' ]
+
+
+- model: Loloyal-弹窗模板服务
+  title: TEST_03-更新弹窗模板状态 - 参数为空
+  skip: false
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup/template/${read_extract(popup_sub_id)}
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+      Content-Type: application/json
+      Accept: application/json, text/plain, */*
+    json:
+      status:
+  extract:
+  validate:
+    equal:
+      - [ 204,status_code,'','' ]
+
+
+
+- model: Loloyal-弹窗模板服务
+  title: TEST_04-更新弹窗模板状态 -错误参数
+  skip: false
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup/template/${read_extract(popup_sub_id)}
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+      Content-Type: application/json
+      Accept: application/json, text/plain, */*
+    json:
+      status: 0
+  extract:
+  validate:
+    equal:
+      - [ 400,status_code,'','' ]
+
+
+- model: Loloyal-弹窗模板服务
+  title: TEST_05-更新弹窗模板状态 -true
+  skip: false
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup/template/${read_extract(popup_sub_id)}
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+      Content-Type: application/json
+      Accept: application/json, text/plain, */*
+    json:
+      status: true
+  extract:
+  validate:
+    equal:
+      - [ 204,status_code,'','' ]
+- model: Loloyal-用户资料服务
+  title: 再次调用查询接口，查看上个接口设置是否生效
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  extract:
+    popup_sub_id: [ json,'$.templates[3].id', 0 ]
+  validate:
+    equal:
+      - [true, 'json', '$.templates[3].status', 0]
+

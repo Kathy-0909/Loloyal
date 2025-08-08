@@ -1,0 +1,33 @@
+- model: Affiliate-Referral模块
+  title: 获取Referral数据列表
+  skip: True
+  request:
+    method: GET
+    url: ${env(Affiliate_Service)}/v1/referrals/list
+    headers:
+      Content-Type: application/json
+      Authorization:
+    params:
+      myshopify_domain:
+      install_status:
+      shopify_plan:
+      subscription_status:
+      plan_details:
+      app_id:
+      install_start_date:
+      install_end_date:
+      code:
+      source:
+      medium:
+      campaign:
+      sort_order:
+      start_date:
+      end_date:
+      page:
+      limit:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

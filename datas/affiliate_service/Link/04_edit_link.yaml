@@ -1,0 +1,22 @@
+- model: Affiliate-Dashboard模块
+  title: 编辑推荐链接
+  skip: True
+  request:
+    method: PUT
+    url: ${env(Affiliate_Service)}/v1/link
+    headers:
+      Content-Type: application/json
+      Authorization:
+    json:
+      code:
+      source:
+      medium:
+      campaign:
+      tag:
+      type:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

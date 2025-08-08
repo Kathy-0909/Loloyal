@@ -1,0 +1,113 @@
+- model: Loloyal-弹窗配置服务
+  title: TEST_01-更新弹窗开关状态
+  skip:
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup
+    headers:
+      Content-Type: application/json
+      Authorization:  ${read_extract(loloyal_token)}
+    json:
+      status: false
+  extract:
+  validate:
+    equal:
+      - [ 204,status_code,'','' ]
+- model: Loloyal-用户资料服务
+  title: 再次调用查询接口，查看上个接口设置是否生效
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  validate:
+    equal:
+      - [false, 'json', '$.status', 0]
+
+
+
+- model: Loloyal-弹窗配置服务
+  title: TEST_02-更新弹窗开关状态
+  skip:
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup
+    headers:
+      Content-Type: application/json
+      Authorization:  ${read_extract(loloyal_token)}
+    json:
+      status: true
+  extract:
+  validate:
+    equal:
+      - [ 204,status_code,'','' ]
+- model: Loloyal-用户资料服务
+  title: 再次调用查询接口，查看上个接口设置是否生效
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Service_Test)}/popup/profile
+    headers:
+      Authorization: ${read_extract(loloyal_token)}
+  validate:
+    equal:
+      - [true, 'json', '$.status', 0]
+
+
+
+- model: Loloyal-弹窗配置服务
+  title: TEST_03-更新弹窗开关状态-无token
+  skip:
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup
+    headers:
+      Content-Type: application/json
+      Authorization:
+    json:
+      status: false
+  extract:
+  validate:
+    equal:
+      - [ Token is empty, 'json', '$.message', 0 ]
+      - [ 401,status_code,'','' ]
+
+
+
+- model: Loloyal-弹窗配置服务
+  title: TEST_04-更新弹窗开关状态-传参为空
+  skip:
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup
+    headers:
+      Content-Type: application/json
+      Authorization:  ${read_extract(loloyal_token)}
+    json:
+      status:
+  extract:
+  validate:
+    equal:
+      - [ 204,status_code,'','' ]
+
+
+
+- model: Loloyal-弹窗配置服务
+  title: TEST_05-更新弹窗开关状态-错误参数
+  skip:
+  request:
+    method: PUT
+    url: ${env(Loloyal_Service_Test)}/popup
+    headers:
+      Content-Type: application/json
+      Authorization:  ${read_extract(loloyal_token)}
+    json:
+      status: 1
+  extract:
+  validate:
+    contains:
+      - [ status of type bool, 'json', '$.message', 0 ]
+    equal:
+      - [ 400,status_code,'','' ]
+

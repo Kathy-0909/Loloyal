@@ -1,0 +1,17 @@
+- model: Affiliate-Referral模块
+  title: 获取Referral数据详情
+  skip: True
+  request:
+    method: GET
+    url: ${env(Affiliate_Service)}/v1/referrals/details
+    headers:
+      Content-Type: application/json
+      Authorization:
+    params:
+      id:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

@@ -1,0 +1,151 @@
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+      customer_id: 9230393213209
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表-无翻页参数返回默认参数
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+    length:
+      - [ 20, "json", "$.rewards", 0 ]
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表-多语言
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: zh-TW
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+    contains:
+      - [ 的優惠券,"json",'$.rewards[0].title',0 ]
+
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表-默认语言应用测试（传未设置的多语言）
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+      Accept-Language: he
+  extract:
+  validate:
+    equal:
+      - [ 200,status_code,'','' ]
+    contains:
+      - [ off coupon,"json",'$.points[0].title',0 ]
+
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表-无token
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+      customer_id: 9230393213209
+      page: 1
+      count: 20
+    headers:
+      Authorization:
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 401,status_code,'','' ]
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表-错误token
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+      customer_id: 9230393213209
+      page: 1
+      count: 20
+    headers:
+      Authorization: 111Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 401,status_code,'','' ]
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表 - 其他店铺用户id
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+      customer_id: 8170922934432
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_SEhuZ1luZHdRTUI2Sng2NlZOaG5oemN3MVZoYjI0MkVI
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 422,status_code,'','' ]
+
+
+- model: Loloyal-活动奖励服务
+  title: 获取用户活动奖励列表 - 不满足plus套餐
+  skip:
+  request:
+    method: GET
+    url: ${env(Loloyal_Open_Api_Test)}/v1/activities/rewards
+    params:
+      customer_id: 8170922934432
+      page: 1
+      count: 20
+    headers:
+      Authorization: Bearer pk_VUlKc3pQNmpieU5kVGtYNWZkdW9vZ0lIOTF0ZEJNMkFV
+      Content-Type: application/json
+  extract:
+  validate:
+    equal:
+      - [ 403,status_code,'','' ]

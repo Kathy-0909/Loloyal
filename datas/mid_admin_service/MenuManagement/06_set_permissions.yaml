@@ -1,0 +1,19 @@
+- model: 超管后台-菜单管理
+  title: 为角色设置权限
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/permissions/role-permissions
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      role_id:
+      menu_ids:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

@@ -1,0 +1,22 @@
+- model: Affiliate-Dashboard模块
+  title: 创建推荐链接
+  skip: True
+  request:
+    method: POST
+    url: ${env(Affiliate_Service)}/v1/link
+    headers:
+      Content-Type: application/json
+      Authorization:
+    json:
+      app_id:
+      source:
+      medium:
+      campaign:
+      tag:
+      type:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

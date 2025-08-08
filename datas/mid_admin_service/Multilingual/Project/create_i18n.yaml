@@ -1,0 +1,21 @@
+- model: 超管后台-多语言
+  title: 创建多语言项目
+  skip: True
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/i18n
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      project_name: ${user_info(project_name)}
+      support_lang: 'en,zh-CN,zh-TW,de'
+      department_name: 10
+      operators:
+  extract:
+  validate:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success", json, "$.msg", 0 ]

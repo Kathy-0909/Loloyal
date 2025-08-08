@@ -1,0 +1,18 @@
+- model: Affiliate-登录模块
+  title: 发送邮件验证码接口
+  skip: True
+  request:
+    method: POST
+    url: ${env(Affiliate_Service)}/v1/partner/send-email-code
+    headers:
+      Content-Type: application/json
+    json:
+      code_type: login
+      email: ${env(mid_admin_test_user)}
+  extract:
+    old_mid_email_code: [ json, "$.data.code", 0 ]
+  validate:
+    contains:
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]
+    equal: [ 0, json, "$.code", 0 ]

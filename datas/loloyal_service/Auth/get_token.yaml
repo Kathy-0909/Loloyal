@@ -1,0 +1,22 @@
+- model: 登录模块
+  title: 获取Token
+  skip:
+  request:
+    method: POST
+    url: ${env(Loloyal_Service_Original_Test)}/api/v1/admin/auth
+    headers:
+    json:
+      embedded: "1"
+      hmac: "0c0a55050029c08051cc775b26b3110e8b56f770ba6a8fe270be5cee61a37050"
+      host: "YWRtaW4uc2hvcGlmeS5jb20vc3RvcmUvenRlc3QtMjE0"
+      id_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczpcL1wvenRlc3QtMjE0Lm15c2hvcGlmeS5jb21cL2FkbWluIiwiZGVzdCI6Imh0dHBzOlwvXC96dGVzdC0yMTQubXlzaG9waWZ5LmNvbSIsImF1ZCI6IjNmM2EzYTRlMDhhYTQ3MjIwYWI5NjYwODczNTE4MzE3Iiwic3ViIjoiODg5NTI1MzcyNDgiLCJleHAiOjE3NTIwNTI1MDksIm5iZiI6MTc1MjA1MjQ0OSwiaWF0IjoxNzUyMDUyNDQ5LCJqdGkiOiI5N2U1NTViYy05OGRjLTRlZTItOGQxYy0zNmVhNGExNDY5NzMiLCJzaWQiOiI1MmE4NTNjZS01ZTgyLTRiZDktODI1OS00OGFlNzRmYWYxY2YiLCJzaWciOiJmNjc5ODYwNmU3YjI3MTgyZmIwN2VjOWU3Y2E0NjA1OWYxMjY4MTZmNDc2NmYyYmJmNzMwZTBhZDJiODQ2NjJmIn0.YfrN5LwLAINpnzqcR2eQkmGnlfigVn7YpHlmZnUlg-s"
+      link_source: "search"
+      locale: "en-US"
+      session: "1cddab068c2d3021ea0f0f0ddbd656fb4282f6b3fd3f0221c4110f97c39cc906"
+      shop: "ztest-214.myshopify.com"
+      timestamp: "1752052449"
+  extract:
+    loloyal_token: [ json, "$.data.token", 0 ]
+  validate:
+
+

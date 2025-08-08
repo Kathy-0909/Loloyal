@@ -1,0 +1,45 @@
+- model: 超管后台-登录模块
+  title: 获取Email验证码
+  skip:
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/auth/login-code
+    json:
+      email: ${env(mid_admin_test_user)}
+  extract:
+    old_mid_email_code: [ json, "$.data.code", 0 ]
+  validate:
+    equal:
+      - [ 200, status_code, "", '' ]
+      - [ 0, json, "$.code", 0 ]
+    contains:
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]
+    db_assert:
+      - [ general,Mid_Database,"李欧", "select display_name from cw_middleground_test.mid_admin_user where email = 'ou.lee@channelwill.com';" ]
+
+- model: 超管后台-登录模块
+  title: 通过登录获取Token
+  skip:
+  request:
+    method: POST
+    url: ${env(Mid_Admin_Service)}/v1/auth/login
+    json:
+      email: ${env(mid_admin_test_user)}
+      code: ${read_extract(old_mid_email_code)}
+  extract:
+    old_mid_admin_token: [ json, "$.data.access_token", 0 ]
+  validate:
+    equal:
+      - [ 0,json,'$.code',0 ]
+      - [ 'Success',json,'$.msg',0 ]
+      - [ 0,json,'$.reasonCode',0 ]
+
+- model: MOCK
+  title: 测试mock接口
+  skip:
+  request:
+    method: POST
+    url: http://127.0.0.1:5000/v1/activities
+  extract:
+  validate:

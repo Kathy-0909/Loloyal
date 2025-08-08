@@ -1,0 +1,16 @@
+- model: Affiliate-Partner模块
+  title: Partner 初始化接口
+  skip: True
+  request:
+    method: POST
+    url: ${env(Affiliate_Service)}/v1/partner/initialize
+    headers:
+      Content-Type: application/json
+      Authorization: ${read_token(old_mid_admin_token)}
+  extract:
+  validate:
+    contains:
+    equal:
+      - [ 0, json, "$.code", 0 ]
+      - [ "Success", json, "$.reason", 0 ]
+      - [ "Success",json, "$.msg", 0 ]

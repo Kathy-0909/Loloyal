@@ -1,0 +1,20 @@
+- model: 超管后台-部门管理
+  title: 修改部门信息接口
+  skip: True
+  request:
+    method: PUT
+    url: ${env(Mid_Admin_Service)}/v1/department
+    headers:
+      Authorization: ${read_token(mid_admin_token)}
+      Content-Type: application/json
+      X-Mg-Access-Identity: mid/administrator
+    json:
+      id:
+      display_name:
+      sort: 
+  extract:
+  validate:
+    contains:
+      - ["Success", json, "$.reason", 0]
+      - ["Success", json, "$.msg", 0]
+    equal: [0, json, "$.code", 0]
